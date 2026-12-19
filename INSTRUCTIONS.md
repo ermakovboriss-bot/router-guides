@@ -87,7 +87,7 @@ MITA_URL="https://example/mieru" sh mita-standalone-install.sh
 - Платформа: MediaTek Filogic 820 или Qualcomm IPQ5018 (зависит от партии).
 - Профиль сборки OpenWrt: `xiaomi_mi-router-ax3000t`.
 - LAN после установки: `192.168.11.1`.
-- Пароль root по умолчанию (образы MetroOS): `toor4vless` — смените после установки.
+- Пароль root по умолчанию (образы MetroOS): `toor` — смените после установки.
 
 ### Cudy WR3000S v1
 - Профиль: `cudy_wr3000s-v1`.
@@ -118,3 +118,36 @@ MITA_URL="https://example/mieru" sh mita-standalone-install.sh
 cat /etc/metro-version
 sha256sum openwrt-*.bin   # сверить с manifest.json
 ```
+
+## Xiaomi AX3000T RD03v2 (Qualcomm)
+
+Это ревизия AX3000T на Qualcomm IPQ5018. Официального sysupgrade-образа MetroOS
+для неё нет (в ImageBuilder OpenWrt эта модель не поддерживается в target
+qualcommax/ipq50xx), поэтому MetroOS ставится набором файлов (kit) поверх уже
+установленного community OpenWrt.
+
+Установка (на роутере, по SSH от root):
+
+```sh
+wget -q -O /tmp/qualcomm-deploy.sh https://myclaude.mydata.su:8445/fw/qualcomm-deploy.sh
+sh /tmp/qualcomm-deploy.sh
+```
+
+Что делает скрипт:
+- скачивает `https://myclaude.mydata.su:8445/fw/qualcomm-kit.tgz` и распаковывает в `/`;
+- создаёт пользователя `mita`, каталоги `/etc/mita`, `/var/run/mita`;
+- выставляет права, включает и запускает mita, sing-box, metro-led;
+- собирает crontab автоматизации (`metro-schedule apply`);
+- проверяет mita (socks 1080), прокси (2080) и веб-интерфейс.
+
+Проверка после установки:
+- веб-панель: `http://<ip-роутера>/metro/index.html`
+- статус API: `curl -s http://127.0.0.1/cgi-bin/api?action=status`
+- версия: `cat /etc/metro-version`
+
+Обновление: просто повторить деплой (kit в каталоге обновляется).
+
+Восстановление: failsafe OpenWrt (`192.168.1.1`), при необходимости `firstboot`.
+
+Важно: kit не содержит ключей панели и ничего не туннелирует наружу.
+Привязка к панели (pairing) делается отдельно, если нужна.
