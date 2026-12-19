@@ -8,3 +8,8 @@
 - GL.iNet Mango 2 (GL-MG1300)
 
 См. [INSTRUCTIONS.md](INSTRUCTIONS.md). Образы: https://myclaude.mydata.su:8445/fw/
+
+## 💚 Поддержать проект
+- Visa (Freedom Bank Kazakhstan): `4002 8900 5206 0625`
+- Онлайн-платёж от 100 ₽: https://myclaude.mydata.su/portal/donate
+- Telegram: https://t.me/kvnvsem · бот https://t.me/kvnvsem_bot
